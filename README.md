@@ -333,6 +333,10 @@ sequenceDiagram
             * Realm name: `demo`
         * レルムがdemoに切り替わったら、左のメニューの「Realm settings」をクリックし、「Display name」を設定する。
             * Display name: `サンプルシステム`
+        * 日本語メッセージ化
+            * 左のメニューの「Realm settings」をクリックし、「Localization」タブを選択する。
+            * 「Internationalization Enabled」をONにし、「Supported Locales」に`japanese`を追加する。
+            * これにより、ログイン画面のメッセージが日本語化される。
     * ユーザを作成
         * 左のメニューの「Users」をクリックし、「Create new user」をクリックして新しいユーザを作成する。
             * Username: `yamadatr`
@@ -446,6 +450,32 @@ sequenceDiagram
         * アプリケーション側の画面で、更新ボタン、画面遷移すると、ログイン画面に遷移することを確認できる。
 
     ![Keycloakログアウト画面](img/screen/keycloak-backchannel-logout.png)
+
+* （任意）Keycloakで多要素認証の設定
+    * 左のメニューの「Manage realms」をクリックし、「demo」を選択する。
+    * 左のメニューの「Realm settings」をクリックし、「Login」タブを選択する。
+    * 「Login screen customization」の「User registration」をONにする。
+    * OTPによる多要素認証の場合は、以下の設定を行う。
+        * 左のメニューの「Authentication」をクリックする
+        * 「Required Actions」タブを選択し、「Configure OTP」の「Set as default」をONにする。
+            * これにより、新規ユーザ登録時に必ずOTPによる多要素認証が必須となる。
+                * 既存のユーザは反映されないため、[Keycloakのアカウント管理コンソール](http://localhost:8180/realms/demo)からログインし、[Account Security - Signing In（アカウントセキュリティ-サインイン）](http://localhost:8180/realms/demo/account/account-security/signing-in) からOTPの設定を行う必要がある。
+        * [Keycloakのアカウント管理コンソール](http://localhost:8180/realms/demo)から新規ユーザを登録する。
+            * モバイルオーセンティケーターのセットアップを行うQRコードの画面が出て、ユーザはそれを使用してOTPの設定を行う。
+    * OTPによるパスキー認証を有効化する場合は、以下の設定を行う。
+        * 左のメニューの「Authentication」をクリックする。
+        * 「Policies」タブを選択し、「WebAuthn Passwordless Policy」を選択する。
+        * 「PassKeys - Enable PassKeys」をONにする。「Password Mediation」を適切なものにする。（例えば、パスキーでログインするボタンを表示するのみであれば「None」にする） 
+            * これにより、ログイン画面表示時にパスキーによる認証も可能となる。
+        * 「Required Actions」タブを選択し、「WebAuthn Register Passwordless」の「Set as default」をONにする。
+            * この場合は、「Configure OTP」の「Set as default」をOffにする。
+            * 既存のユーザは反映されないため、[Keycloakのアカウント管理コンソール](http://localhost:8180/realms/demo)からログインし、[Account Security - Signing In（アカウントセキュリティ-サインイン）](http://localhost:8180/realms/demo/account/account-security/signing-in) からPasswordless（パスワードレス）- PassKey（パスキー）の設定を行う必要がある。
+        * なお、ユーザ登録時にパスワードを設定しないようにする場合には以下の設定も行う。
+            * 左のメニューの「Authentication」をクリックする
+            * 「Flows」タブを選択し、「registration」の右側の三点リーダーをクリックし「Duplicate」を選択する。
+            * 複製したフローの名前を任意の名前に変更する（例: `passkey for registration`）。
+            * 複製したフローを編集し、「Password Validation」を削除する。これにより、ユーザ登録時にパスワードの入力項目がなくなる。
+
 
 ### 7.2. Github
 
