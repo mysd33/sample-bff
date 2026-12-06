@@ -304,6 +304,14 @@ sequenceDiagram
 
     * あくまでも一時的な端末ローカル実行を前提しているため気にしなくても問題ありませんが、クライアントシークレットは必要に応じて値を再生成するなどしてください。
 
+    * ちなみに、エクスポートは、以下のコマンドで実施
+
+        ```sh
+        # Windowsの場合: C:\Java\keycloak-26.7.4に解凍した場合  
+        cd keycloak
+        C:\Java\keycloak-26.7.4\bin\kc.bat export --file keycloak-demo-realm.json --realm demo
+        ```
+
 * Keycloakの起動
     * 以下のコマンドでKeycloakを起動する。
 

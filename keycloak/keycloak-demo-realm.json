@@ -2453,7 +2453,7 @@
     "name" : "Webauthn Register Passwordless",
     "providerId" : "webauthn-register-passwordless",
     "enabled" : true,
-    "defaultAction" : true,
+    "defaultAction" : false,
     "priority" : 90,
     "config" : { }
   }, {
