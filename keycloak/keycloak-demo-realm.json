@@ -1442,7 +1442,7 @@
       "include.in.token.scope" : "true",
       "display.on.consent.screen" : "true",
       "gui.order" : "",
-      "consent.screen.text" : "",
+      "consent.screen.text" : "TodoリストAPI",
       "include.in.openid.provider.metadata" : "true"
     },
     "protocolMappers" : [ {

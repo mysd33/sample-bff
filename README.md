@@ -432,6 +432,7 @@ sequenceDiagram
             * 左のメニューの「Clients」をクリックし、`sample-bff-oidc`を選択
             * 「Client scopes」タブをクリックし、「Add client scope」をクリックして、作成したクライアントスコープ
             `todo`を、Assign type 「Optional」に追加する。
+            * 「Content screen text」（同意画面に表示すテキスト）を「TodoリストAPI」に設定する。
         * Introspectionエンドポイントアクセス時のaudクレームの検証が通るように設定
             * 左のメニューの「Client scopes」をクリックし、`todo`を選択
             * 「Mappers」タブをクリックし、「Configure a new mapper」をクリックして「Audience」を選択し、新しいマッパーを作成する。
