@@ -466,19 +466,18 @@ sequenceDiagram
     * 「Login screen customization」の「User registration」をONにする。
     * OTPによる多要素認証の場合は、以下の設定を行う。
         * 左のメニューの「Authentication」をクリックする
-        * 「Required Actions」タブを選択し、「Configure OTP」の「Set as default」をONにする。
-            * これにより、新規ユーザ登録時に必ずOTPによる多要素認証が必須となる。
-                * 既存のユーザは反映されないため、[Keycloakのアカウント管理コンソール](http://localhost:8180/realms/demo)からログインし、[Account Security - Signing In（アカウントセキュリティ-サインイン）](http://localhost:8180/realms/demo/account/account-security/signing-in) からOTPの設定を行う必要がある。
-        * [Keycloakのアカウント管理コンソール](http://localhost:8180/realms/demo)から新規ユーザを登録する。
+        * 「Required Actions」タブを選択し、「Configure OTP」の「Set as default」をONにする。これにより、新規ユーザ登録時に必ずOTPの登録が必須となる。
+            * 既存のユーザは反映されないため、[Keycloakのアカウント管理コンソール](http://localhost:8180/realms/demo/account)からログインし、[Account Security - Signing In（アカウントセキュリティ-サインイン）](http://localhost:8180/realms/demo/account/account-security/signing-in) からOTPの設定を行う必要がある。
+        * [Keycloakのアカウント管理コンソール](http://localhost:8180/realms/demo/account)から新規ユーザを登録する。
             * モバイルオーセンティケーターのセットアップを行うQRコードの画面が出て、ユーザはそれを使用してOTPの設定を行う。
-    * OTPによるパスキー認証を有効化する場合は、以下の設定を行う。
+    * パスキー認証を有効化する場合は、以下の設定を行う。
         * 左のメニューの「Authentication」をクリックする。
         * 「Policies」タブを選択し、「WebAuthn Passwordless Policy」を選択する。
         * 「PassKeys - Enable PassKeys」をONにする。「Password Mediation」を適切なものにする。（例えば、パスキーでログインするボタンを表示するのみであれば「None」にする） 
             * これにより、ログイン画面表示時にパスキーによる認証も可能となる。
-        * 「Required Actions」タブを選択し、「WebAuthn Register Passwordless」の「Set as default」をONにする。
+        * 「Required Actions」タブを選択し、「WebAuthn Register Passwordless」の「Set as default」をONにする。これにより、新規ユーザ登録時に必ずパスキーの登録が必須となる。
             * この場合は、「Configure OTP」の「Set as default」をOffにする。
-            * 既存のユーザは反映されないため、[Keycloakのアカウント管理コンソール](http://localhost:8180/realms/demo)からログインし、[Account Security - Signing In（アカウントセキュリティ-サインイン）](http://localhost:8180/realms/demo/account/account-security/signing-in) からPasswordless（パスワードレス）- PassKey（パスキー）の設定を行う必要がある。
+            * 既存のユーザは反映されないため、[Keycloakのアカウント管理コンソール](http://localhost:8180/realms/demo/account)からログインし、[Account Security - Signing In（アカウントセキュリティ-サインイン）](http://localhost:8180/realms/demo/account/account-security/signing-in) からPasswordless（パスワードレス）- PassKey（パスキー）の設定を行う必要がある。
         * なお、ユーザ登録時にパスワードを設定しないようにする場合には以下の設定も行う。
             * 左のメニューの「Authentication」をクリックする
             * 「Flows」タブを選択し、「registration」の右側の三点リーダーをクリックし「Duplicate」を選択する。
